@@ -1,0 +1,69 @@
+# Paytrail contracts
+
+Payment receipts on Stellar: send a payment with its reason attached.
+
+A block explorer shows that money moved, not what it was for. When a payer uses this
+contract, the reason is signed by the same account that sent the money, and Paytrail
+shows it on the statement as **confirmed by the payer**.
+
+> **Unaudited. Use testnet only.** Do not send real money through it until it has
+> been reviewed.
+
+## The contract
+
+One function:
+
+```
+pay(from, to, token, amount, reason)
+```
+
+It moves `amount` of `token` from `from` to `to` and publishes a `receipt` event.
+`from` must sign. It holds no funds, keeps no storage and has no administrator.
+
+It refuses an amount of zero or less, an empty reason, a reason over 140 bytes, and
+paying yourself.
+
+The reason is public and permanent. Never put anything private in it.
+
+A receipt proves which address signed the payment, not who that person is. Someone
+with two addresses can send themselves a receipt.
+
+## Build and test
+
+You need Rust (the version in `rust-toolchain.toml` installs itself).
+
+```sh
+cargo test
+```
+
+```sh
+cargo build --release --target wasm32v1-none
+```
+
+## Try it on testnet
+
+With the [Stellar CLI](https://developers.stellar.org/docs/tools/cli) and a funded
+testnet identity:
+
+```sh
+stellar contract deploy --wasm target/wasm32v1-none/release/paytrail_receipts.wasm --source-account <identity> --network testnet
+```
+
+```sh
+stellar contract invoke --id <contract> --source-account <identity> --network testnet -- pay --from <identity> --to <address> --token <token-contract> --amount 10000000 --reason "Logo design"
+```
+
+Then start the [backend](https://github.com/tapped-twice/tap-backend) with
+`HORIZON_URL=https://horizon-testnet.stellar.org` and
+`RECEIPTS_CONTRACT_ID=<contract>`.
+
+## Not done yet
+
+- Not deployed on any network, so reading a receipt back from Horizon is untested
+  against a real transaction.
+- No audit.
+- No screen in the app for sending a payment; use the CLI or your own wallet code.
+
+## License
+
+[MIT](LICENSE)
