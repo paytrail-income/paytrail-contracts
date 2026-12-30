@@ -39,9 +39,15 @@ You need Rust (the version in `rust-toolchain.toml` installs itself).
 cargo test
 ```
 
+To build the file that gets deployed, use the
+[Stellar CLI](https://developers.stellar.org/docs/tools/cli):
+
 ```sh
-cargo build --release --target wasm32v1-none
+stellar contract build --locked
 ```
+
+It writes `target/wasm32v1-none/release/paytrail_receipts.wasm` and prints its hash.
+Plain `cargo build` also works, but gives a larger file with a different hash.
 
 ## Testnet deployment
 
