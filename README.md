@@ -6,6 +6,9 @@ A block explorer shows that money moved, not what it was for. When a payer uses 
 contract, the reason is signed by the same account that sent the money, and Paytrail
 shows it on the statement as **confirmed by the payer**.
 
+The other parts: the [web app](https://github.com/paytrail-income/paytrail-app) and the
+[backend](https://github.com/paytrail-income/paytrail-backend).
+
 > **Unaudited. Use testnet only.** Do not send real money through it until it has
 > been reviewed.
 
