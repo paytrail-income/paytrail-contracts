@@ -64,7 +64,7 @@ stellar contract deploy --wasm target/wasm32v1-none/release/paytrail_receipts.wa
 stellar contract invoke --id <contract> --source-account <identity> --network testnet -- pay --from <identity> --to <address> --token <token-contract> --amount 10000000 --reason "Logo design"
 ```
 
-Then start the [backend](https://github.com/tapped-twice/tap-backend) with
+Then start the [backend](https://github.com/paytrail-income/paytrail-backend) with
 `HORIZON_URL=https://horizon-testnet.stellar.org` and
 `RECEIPTS_CONTRACT_ID=<contract>`.
 
