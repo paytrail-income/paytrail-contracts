@@ -40,6 +40,17 @@ cargo test
 cargo build --release --target wasm32v1-none
 ```
 
+## Testnet deployment
+
+| | |
+|---|---|
+| Contract | [`CCIIFC3EKYIBYA77XNPYP7JYRV23GQ5BLE2JXUBVM66RTX7W234L3N27`](https://lab.stellar.org/r/testnet/contract/CCIIFC3EKYIBYA77XNPYP7JYRV23GQ5BLE2JXUBVM66RTX7W234L3N27) |
+| Wasm hash | `a21a879b5796da6e2f87392d0e895e16e993170332fcc284b60c462ce61d1383` |
+| Deployed | 30 December 2026 |
+| Example payment | [`43508df9…`](https://stellar.expert/explorer/testnet/tx/43508df97c832d8558e8f76f13c45f0aca463fbaef2741b4a347f24e04327844), which the backend reads back as a receipt |
+
+Testnet is reset from time to time. If the contract is gone, deploy your own as below.
+
 ## Try it on testnet
 
 With the [Stellar CLI](https://developers.stellar.org/docs/tools/cli) and a funded
@@ -59,8 +70,7 @@ Then start the [backend](https://github.com/tapped-twice/tap-backend) with
 
 ## Not done yet
 
-- Not deployed on any network, so reading a receipt back from Horizon is untested
-  against a real transaction.
+- Not deployed on mainnet.
 - No audit.
 - No screen in the app for sending a payment; use the CLI or your own wallet code.
 
